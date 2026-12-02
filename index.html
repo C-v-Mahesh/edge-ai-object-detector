@@ -1,0 +1,88 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f2">
+  <title>Edge AI Object Detector</title>
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./js/detector.js"></script>
+  <script defer src="./js/benchmark.js"></script>
+  <script defer src="./js/app.js"></script>
+</head>
+<body>
+  <header class="masthead">
+    <a class="brand" href="#detector"><span class="brand-mark" aria-hidden="true"></span>Edge AI</a>
+    <nav aria-label="Page sections">
+      <a href="#detector">Detector</a>
+      <a href="#benchmark">Benchmark</a>
+    </nav>
+  </header>
+  <main>
+    <div class="page-heading" id="detector">
+      <h1>Object detector</h1>
+      <p>Detect objects on your device with TensorFlow.js and COCO-SSD.</p>
+    </div>
+
+    <div class="workspace">
+      <section class="camera-panel" aria-labelledby="camera-heading">
+        <div class="panel-heading">
+          <h2 id="camera-heading">Camera preview</h2>
+          <button id="camera-button" type="button" class="secondary">Start camera</button>
+        </div>
+        <div class="preview">
+          <video id="camera" muted playsinline hidden aria-label="Live camera preview"></video>
+          <canvas id="live-boxes" hidden aria-hidden="true"></canvas>
+          <div class="standby">
+            <span class="focus-mark" aria-hidden="true"></span>
+            <p id="camera-status" role="status">Camera is off</p>
+          </div>
+        </div>
+        <dl class="metrics">
+          <div><dt>Detection FPS</dt><dd id="live-fps">—</dd></div>
+          <div><dt>Average ms per detection</dt><dd id="live-latency">—</dd></div>
+        </dl>
+        <p id="live-status" class="status" role="status"></p>
+      </section>
+
+      <section class="controls" aria-labelledby="model-heading">
+        <h2 id="model-heading">Detection controls</h2>
+        <label for="model-choice">Detection model</label>
+        <select id="model-choice">
+          <option value="lite_mobilenet_v2">Lite MobileNet v2</option>
+          <option value="mobilenet_v2">MobileNet v2</option>
+        </select>
+        <p id="model-status" class="status" role="status">Lite MobileNet v2 is ready to download.</p>
+        <button id="model-button" type="button" class="secondary">Load model</button>
+        <div class="live-control">
+          <button id="live-button" type="button" disabled>Start live detection</button>
+        </div>
+        <details>
+          <summary>Single picture test</summary>
+          <p id="result-status" class="status" role="status">Start the camera and load the model to test a picture.</p>
+          <button id="detect-button" class="secondary" type="button" disabled>Detect once</button>
+          <canvas id="result-image" hidden aria-label="Test picture with boxes around detected objects"></canvas>
+        </details>
+      </section>
+    </div>
+
+    <section id="benchmark" aria-labelledby="benchmark-heading">
+      <div class="benchmark-heading">
+        <div>
+          <h2 id="benchmark-heading">Model benchmark</h2>
+          <p>One picture per run. Each model gets 3 warm-up checks and 30 timed checks.</p>
+        </div>
+        <button type="button" id="benchmark-button" class="secondary" disabled>Compare both models</button>
+      </div>
+      <table aria-labelledby="benchmark-heading">
+        <thead><tr><th scope="col">Model</th><th scope="col">Checks/s</th><th scope="col">Average ms/check</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Lite MobileNet v2</th><td id="lite_mobilenet_v2-rate">—</td><td id="lite_mobilenet_v2-time">—</td></tr>
+          <tr><th scope="row">MobileNet v2</th><td id="mobilenet_v2-rate">—</td><td id="mobilenet_v2-time">—</td></tr>
+        </tbody>
+      </table>
+      <p id="benchmark-status" class="status" role="status">Start the camera and pause live detection to compare.</p>
+    </section>
+  </main>
+</body>
+</html>
